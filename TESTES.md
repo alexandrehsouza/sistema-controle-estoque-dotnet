@@ -37,3 +37,15 @@ Foram verificadas 51 respostas HTTP antes do reinício, 10 depois e mais 6 para 
 Chrome 158.0.8127.89, automatizado com Playwright. Em 1440×900 e 390×844, as páginas de painel, listagem e cadastro carregaram, a navegação funcionou e não houve rolagem horizontal na página. A tabela em tela estreita permaneceu contida no seu próprio componente. Em 390×844, foram executados cadastro de categoria, cadastro de produto com preço decimal, edição e exclusão do produto e exclusão da categoria.
 
 Os registros criados pela validação foram excluídos. Consulta final do PostgreSQL retornou zero categorias e zero produtos. Nesta máquina, os logs detalhados de HTTP e do navegador estão em `%LOCALAPPDATA%\Estoque-Academico`. Os exemplos para repetir os testes da API estão no [README](README.md) e em [api.http](api.http).
+
+## Verificação final dos dados demonstrativos
+
+Os comandos do README foram repetidos em uma cópia limpa dos arquivos versionados e em um banco PostgreSQL exclusivo de validação. A cópia usou a porta HTTP 5081 para manter a instalação principal separada. A compilação terminou com 0 erros e 0 avisos. A migration inicial foi aplicada e o EF confirmou que não havia alterações de modelo pendentes.
+
+| Cenário | Resultado observado |
+|---|---|
+| Inicialização comum em banco vazio | HTTP 200 e lista da API vazia. |
+| Primeira carga opcional | 3 categorias e 6 produtos inseridos. A consulta SQL encontrou 3 produtos com até 5 unidades. |
+| Segunda carga | 0 categorias e 0 produtos inseridos. |
+| Exibição dos exemplos | Painel HTTP 200 com os 3 produtos de estoque baixo e API com os 6 produtos. |
+| Registros preexistentes e exemplo ausente | A reexecução inseriu somente o exemplo ausente. A categoria adicional e as alterações de nome, descrição, preço e quantidade foram preservadas. |

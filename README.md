@@ -2,7 +2,7 @@
 
 Trabalho prático de Desenvolvimento em C# e .NET Core — Sistemas de Informação, UNIPAM.
 
-**Integrante:** Alexandre Henrique Pereira de Souza (confirmar identificação antes da entrega).
+**Integrante:** Alexandre Henrique Pereira de Souza.
 
 **Domínio:** controle de estoque de loja, com categorias e produtos.
 
@@ -41,6 +41,12 @@ As regras são executadas nos serviços. Os controllers tratam exceções e reto
 
 Pré-requisitos: .NET SDK 8.0 e PostgreSQL (local ou Docker). Execute os comandos na raiz do repositório.
 
+Se o SDK tiver sido instalado na pasta dedicada usada nesta validação, acrescente-o ao `PATH` da sessão do PowerShell antes de rodar os comandos.
+
+```powershell
+$env:PATH = (Join-Path $env:LOCALAPPDATA 'Estoque-Academico\dotnet') + ';' + $env:PATH
+```
+
 Se usar Docker, execute os comandos abaixo. O Compose cria uma instância dedicada ao trabalho e aguarda o status `healthy`.
 
 ```sh
@@ -58,13 +64,19 @@ dotnet ef database update --no-build --project Estoque.Infrastructure --startup-
 dotnet run --project Estoque.Web --launch-profile http --no-build
 ```
 
-Se o SDK tiver sido instalado na pasta dedicada usada nesta validação, acrescente-o ao `PATH` da sessão do PowerShell antes de rodar os comandos.
+Abra http://localhost:5080. Cadastre uma categoria antes de cadastrar produtos. O arquivo de configuração usa `localhost:55432` para o PostgreSQL dedicado do Compose.
 
-```powershell
-$env:PATH = (Join-Path $env:LOCALAPPDATA 'Estoque-Academico\dotnet') + ';' + $env:PATH
+### Dados demonstrativos opcionais
+
+Após aplicar a migration, execute este comando na raiz em outro terminal ou antes de iniciar o site:
+
+```sh
+dotnet run --project Estoque.Web --no-build -- --seed-demo=true
 ```
 
-Abra http://localhost:5080. Cadastre uma categoria antes de cadastrar produtos. O arquivo de configuração usa `localhost:55432` para o PostgreSQL dedicado do Compose.
+O comando carrega três categorias e seis produtos em um banco vazio, incluindo três produtos com até cinco unidades. Ele informa quantos registros inseriu e encerra. Aplique a mesma configuração de conexão usada para iniciar o site.
+
+A carga identifica categorias pelo nome e produtos pelo nome dentro da categoria, ignorando maiúsculas, minúsculas e espaços nas extremidades. Ela preserva registros encontrados, incluindo preço, quantidade e descrição, e insere apenas os exemplos ausentes. Se você renomear ou excluir um exemplo, uma nova carga pode recriar o nome original. A inicialização normal do site mantém o banco como está.
 
 ## API REST
 
