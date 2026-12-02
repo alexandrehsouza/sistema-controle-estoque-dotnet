@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@ViewData["Title"] | Estoque</title><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
+<body><header><div class="nav"><a class="brand" asp-controller="Home" asp-action="Index">ESTOQUE<span> / controle</span></a><nav><a asp-controller="Home" asp-action="Index">Visão geral</a><a asp-controller="Categorias" asp-action="Index">Categorias</a><a asp-controller="Produtos" asp-action="Index">Produtos</a><a href="/api/produtos">API JSON</a></nav></div></header>
+<main class="container">@if(TempData["Sucesso"] is string sucesso) { <div class="alert success" role="status">@sucesso</div> } @if(TempData["Erro"] is string erro) { <div class="alert error" role="alert">@erro</div> } @RenderBody()</main><footer>Estoque · Trabalho prático de C# e .NET Core</footer></body></html>

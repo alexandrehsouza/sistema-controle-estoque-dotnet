@@ -1,0 +1,33 @@
+@base = http://localhost:5080
+@categoriaId = 1
+@produtoId = 1
+
+### Listar
+GET {{base}}/api/produtos
+
+### Buscar
+GET {{base}}/api/produtos/{{produtoId}}
+
+### Criar (cadastre uma categoria na interface antes)
+POST {{base}}/api/produtos
+Content-Type: application/json
+
+{"nome":"Teclado USB","preco":89.90,"quantidade":10,"categoriaId":{{categoriaId}}}
+
+### Atualizar (ajuste produtoId)
+PUT {{base}}/api/produtos/{{produtoId}}
+Content-Type: application/json
+
+{"nome":"Teclado USB","preco":79.90,"quantidade":4,"categoriaId":{{categoriaId}}}
+
+### Regra de negócio: preço inválido (400)
+POST {{base}}/api/produtos
+Content-Type: application/json
+
+{"nome":"Teste inválido","preco":-1,"quantidade":10,"categoriaId":{{categoriaId}}}
+
+### Registro inexistente (404, em banco de teste)
+GET {{base}}/api/produtos/2147483647
+
+### Excluir
+DELETE {{base}}/api/produtos/{{produtoId}}

@@ -1,0 +1,3 @@
+@model Categoria
+@{ ViewData["Title"]="Editar categoria"; }
+<p><a asp-action="Index">← Voltar para categorias</a></p><h1>Editar categoria</h1><section class="panel form-panel"><form asp-controller="Categorias" asp-action="Editar" asp-route-id="@Model.Id" method="post"><partial name="_Campos" model="Model"/><div class="form-actions"><button type="submit">Salvar</button><a class="secondary" asp-action="Index">Cancelar</a></div></form></section>

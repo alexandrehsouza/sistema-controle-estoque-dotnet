@@ -1,0 +1,6 @@
+@model List<Produto>
+@{ ViewData["Title"] = "Visão geral"; }
+<div class="heading"><div><p class="eyebrow">GESTÃO DE ESTOQUE</p><h1>Visão geral</h1><p class="muted">Acompanhe seus produtos e organize suas categorias.</p></div><a class="button" asp-controller="Produtos" asp-action="Criar">+ Novo produto</a></div>
+<div class="metrics"><article><p>Categorias</p><strong>@ViewBag.TotalCategorias</strong></article><article><p>Produtos cadastrados</p><strong>@ViewBag.TotalProdutos</strong></article><article><p>Unidades em estoque</p><strong>@ViewBag.TotalUnidades</strong></article><article><p>Valor do estoque</p><strong>@(((decimal)ViewBag.ValorEstoque).ToString("C", new System.Globalization.CultureInfo("pt-BR")))</strong></article></div>
+<section class="panel"><div class="heading"><h2>Produtos com estoque baixo</h2><a asp-controller="Produtos" asp-action="Index">Ver todos</a></div><p class="muted">Produtos com até 5 unidades.</p>
+@if (!Model.Any(p=>p.Quantidade<=5)) { <p>Nenhum produto com estoque baixo.</p> } else { <div class="table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Quantidade</th></tr></thead><tbody>@foreach(var p in Model.Where(p=>p.Quantidade<=5)) { <tr><td>@p.Nome</td><td>@(p.Categoria?.Nome)</td><td><span class="pill">@p.Quantidade</span></td></tr> }</tbody></table></div> }</section>

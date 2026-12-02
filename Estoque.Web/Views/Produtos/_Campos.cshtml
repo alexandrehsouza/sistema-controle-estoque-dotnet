@@ -1,0 +1,7 @@
+@model Produto
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<label asp-for="Nome"></label><input asp-for="Nome" required maxlength="100"/><span asp-validation-for="Nome"></span>@if (ViewBag.SemCategorias is true)
+{
+    <p class="muted">Para cadastrar um produto, <a asp-controller="Categorias" asp-action="Criar">cadastre uma categoria</a> primeiro.</p>
+}
+<label asp-for="CategoriaId"></label><select asp-for="CategoriaId" asp-items="ViewBag.Categorias" required><option value="">Selecione uma categoria</option></select><span asp-validation-for="CategoriaId"></span><label asp-for="Preco">Preço (R$)</label><input asp-for="Preco" type="number" min="0" step="0.01" required/><span asp-validation-for="Preco"></span><label asp-for="Quantidade"></label><input asp-for="Quantidade" type="number" min="0" step="1" required/><span asp-validation-for="Quantidade"></span>
